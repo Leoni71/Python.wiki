@@ -2,6 +2,7 @@ Welcome to the Python wiki!
 
 My Python Tutorial
 
-pyinstaller
+Following are pages about come useful python libraries: 
+[pyinstaller](https://github.com/Leoni71/Python/wiki/pyinstaller)
 
 subprocess
