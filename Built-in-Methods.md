@@ -11,9 +11,9 @@ Class Base():
 Class A():
    def __init__():
       print("In A")
-      Base.__init__() # referring explicitly
+      Base.__init__(self) # referring explicitly
 ```
-In this case, we have to remember the exact name of the parent class every time. Instead, it's really nice using `super()` to refer to the parent class(es).
+In the above case, we have to remember the exact name of the parent class every time and the `__init__()` function requires 1 positional argument _self_. Using `super()` to refer to the parent class(es), instead, can avoid both of them. 
 
 ```
 Class Base():
@@ -26,3 +26,59 @@ Class A():
       super().__init__()
 ```
 * Handle the problem comes with **multiple inheritance**
+Assume the following classes with multiple inheritance
+```
+Class Base():
+   def __init__():
+      print("In Base")
+
+Class A():
+   def __init__():
+      print("In A")
+      Base.__init__(self)
+
+class B(Base):
+    def __init__(self):
+        print("In B")
+        Base.__init__(self)
+
+class C(A, B):
+    def __init__(self):
+        print("In C")
+        A.__init__(self)
+        B.__init__(self)
+ 
+if __name__ == "__main__":
+    c = C()
+```
+The outputs are:
+![]()
+The inheritance relationship here is in diamond shape. But the result is undesirable since we do not intend to call the init function in base class twice. And this is why we need `super()`.
+```
+Class Base():
+   def __init__():
+      print("In Base")
+
+Class A():
+   def __init__():
+      print("In A")
+      super().__init__()
+
+class B(Base):
+    def __init__(self):
+        print("In B")
+        super().__init__()
+
+class C(A, B):
+    def __init__(self):
+        print("In C")
+        super().__init__()
+ 
+if __name__ == "__main__":
+    c = C()
+```
+After replacing explicit reference with `super()`, we got this:
+![]()
+Following is the explanation of how it works based on my understanding:
+For class in python, there is a method named MRO(Methods Resolution Order). It records the correct order of next parent class. Every time when `super()` is called, it leads us to the next class in that order list instead of the relational parent class. I'm going to take some examples to illustrate this.
+
