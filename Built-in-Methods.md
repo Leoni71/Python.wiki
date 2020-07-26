@@ -52,7 +52,9 @@ if __name__ == "__main__":
     c = C()
 ```
 The outputs are:
-![]()
+
+![](https://github.com/Leoni71/Python/blob/master/img/super_1.png)
+
 The inheritance relationship here is in diamond shape. But the result is undesirable since we do not intend to call the init function in base class twice. And this is why we need `super()`.
 ```
 Class Base():
@@ -78,7 +80,9 @@ if __name__ == "__main__":
     c = C()
 ```
 After replacing explicit reference with `super()`, we got this:
-![]()
+
+![](https://github.com/Leoni71/Python/blob/master/img/super_2.png)
+
 Following is the explanation of how it works based on my understanding:
 For class in python, there is a method named MRO(Methods Resolution Order). It records the correct order of next parent class. Every time when `super()` is called, it leads us to the next class in that order list instead of the relational parent class. I'm going to take some examples to illustrate this.
 
