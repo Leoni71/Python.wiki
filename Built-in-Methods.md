@@ -1,6 +1,6 @@
 # Menu
 [super()](https://github.com/Leoni71/Python/wiki/Built-in-Methods#super)
-## Super()
+## Super([type[, object-or-type]])
 `super()` has two advantages:
 * Avoid referring to the base class explicitly
 ```
@@ -88,7 +88,7 @@ After replacing explicit reference with `super()`, we got this:
 
 Following is the explanation of how it works based on my understanding:
 
-**For class in python, there is a method named MRO(Methods Resolution Order). It records the correct order of next parent class. Every time when `super()` is called, it leads us to the next class in that order list instead of the relational parent class. Here, the order is _C -> A -> B -> Base_. The `super()` in class C calls its next class in the order, which is A. Then `super()` in A's `__init__` calls A's next class B in that order, not A's parent class(Base). The last one in B's `__init__` works the same.**
+**For class in python, there is a method named MRO(Methods Resolution Order). It records the correct order of next parent class. Every time when `super()` is called, it leads us to the next class of _object_(default current class) in the order list of starting with _object or type_ instead of the relational parent class. Here, the order is _C -> A -> B -> Base_. The `super()` in class C calls its next class in the order, which is A. Then `super()` in A's `__init__` calls A's next class B in that order, not A's parent class(Base). The last one in B's `__init__` works the same.**
 
 If we have duplicates of `super()` in one class, it will just repeat the finding-next operation. Like this,
 
