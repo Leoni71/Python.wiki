@@ -11,7 +11,7 @@ Class Base():
 Class A():
    def __init__():
       print("In A")
-      Base.__init__(self) # referring explicitly
+      Base.__init__(self) # referring explicitly(in Python3)
 ```
 In the above case, we have to remember the exact name of the parent class every time and the `__init__()` function requires 1 positional argument _self_.
 
