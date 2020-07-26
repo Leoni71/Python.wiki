@@ -1,5 +1,5 @@
 # Menu
-
+[super()](https://github.com/Leoni71/Python/wiki/Built-in-Methods#super)
 ## Super()
 `super()` has two advantages:
 * Avoid referring to the base class explicitly
