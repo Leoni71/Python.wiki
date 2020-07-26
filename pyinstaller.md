@@ -31,6 +31,7 @@ Use **_pip_** to install: `pip install pyinstaller`
 or upgrade to a newer version: `pip install --upgrade pyinstaller`
 
 Check installation by `pyinstaller --version` or `pyinstaller -v`
+
 ![](https://github.com/Leoni71/Python/blob/master/img/pyinstaller-version.png)
 ## Installed Commands
 
